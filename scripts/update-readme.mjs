@@ -17,10 +17,12 @@ const headers = {
     : {}),
 };
 
-const res = await fetch(
-  `https://github.com{username}/repos?sort=pushed&per_page=15&type=owner`,
-  { headers }
-);
+const apiUrl = new URL(`/users/${username}/repos`, "https://github.com");
+apiUrl.searchParams.set("sort", "pushed");
+apiUrl.searchParams.set("per_page", "15");
+apiUrl.searchParams.set("type", "owner");
+
+const res = await fetch(apiUrl, { headers });
 if (!res.ok) throw new Error(`GitHub API error: ${res.status}`);
 
 const repos = await res.json();
@@ -29,7 +31,8 @@ const lines = repos
   .slice(0, 5)
   .map((r) => `- [${r.name}](${r.html_url}) — ${r.description ?? "No description"}`);
 
-const body = lines.length > 0 ? lines.join("\n") : "_No other public repositories yet._";
+const body =
+  lines.length > 0 ? lines.join("\n") : "_No other public repositories yet._";
 const readme = await readFile("README.md", "utf8");
 const block = `<!-- BOT-START -->\n${body}\n<!-- BOT-END -->`;
 const updated = readme.replace(/<!-- BOT-START -->[\s\S]*?<!-- BOT-END -->/, block);
