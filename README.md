@@ -26,6 +26,11 @@ A scraper that collects book data and writes it straight into Google Sheets, so 
 A command-line crawler that turns a website or docs section into clean Markdown and RAG-ready chunks for LLMs. It respects robots.txt, rate-limits itself, stays inside the section you point it at, and keeps code blocks and tables intact. Also usable as a Python library.
 `Python`
 
+## 🔄 Latest Activity
+
+<!-- BOT-START -->
+<!-- BOT-END -->
+
 ## 🛠️ Tools I work with
 
 **Main stack**
@@ -44,4 +49,3 @@ A command-line crawler that turns a website or docs section into clean Markdown 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
 ![C++](https://img.shields.io/badge/C++-00599C?style=flat&logo=cplusplus&logoColor=white)
 ![Git](https://img.shields.io/badge/Git-F05032?style=flat&logo=git&logoColor=white)
-
