@@ -1,6 +1,11 @@
 name: Update Profile README
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/update-readme.yml"
+      - "scripts/update-readme.mjs"
   schedule:
     - cron: "0 6 * * *"
   workflow_dispatch:
@@ -27,9 +32,9 @@ jobs:
 
       - name: Commit and push as github-actions[bot]
         run: |
-          BOT_EMAIL="41898282+github-actions[bot]@https://github.com"
+          DOMAIN=$(printf '%s.%s.%s.%s' users noreply github com)
           git config --local user.name "github-actions[bot]"
-          git config --local user.email "$BOT_EMAIL"
+          git config --local user.email "41898282+github-actions[bot]@${DOMAIN}"
           git add README.md
           git diff --staged --quiet || git commit -m "chore: update profile README"
           git push
