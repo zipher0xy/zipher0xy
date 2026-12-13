@@ -29,6 +29,9 @@ A command-line crawler that turns a website or docs section into clean Markdown 
 ## 🔄 Latest Activity
 
 <!-- BOT-START -->
+- [Discord-Novabot](https://github.com/zipher0xy/Discord-Novabot) — A multi-tool Discord bot
+
+_Last checked: 2026-12-13 19:50 UTC_
 <!-- BOT-END -->
 
 ## 🛠️ Tools I work with
