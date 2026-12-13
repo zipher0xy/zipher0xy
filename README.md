@@ -10,19 +10,19 @@ I'm a Full-Stack MERN & AI Developer
 
 ## 📦 Projects
 
-**[node-jwt-rest-api](https://github.com/Yo9sefbest/node-jwt-rest-api)**
+**[node-jwt-rest-api](https://github.com/zipher0xy/node-jwt-rest-api)**
 A reusable tasks API I use as a starting point for new projects: JWT login with refresh-token rotation, input validation, user roles, rate limiting, and tests.
 `Node.js` · `Express` · `SQLite` · `Zod`
 
-**[telegram-admin-bot](https://github.com/Yo9sefbest/telegram-admin-bot)**
+**[telegram-admin-bot](https://github.com/zipher0xy/telegram-admin-bot)**
 A Telegram bot paired with a password-protected web dashboard, for managing users, reading feedback, and sending broadcasts without touching the database.
 `Node.js` · `Telegraf` · `Express` · `SQLite`
 
-**[books-scraper-google-sheets](https://github.com/Yo9sefbest/books-scraper-google-sheets)**
+**[books-scraper-google-sheets](https://github.com/zipher0xy/books-scraper-google-sheets)**
 A scraper that collects book data and writes it straight into Google Sheets, so the results are ready to use with no copy-pasting.
 `Node.js` · `Google Sheets API`
 
-**[site2md](https://github.com/Yo9sefbest/site2md)**
+**[site2md](https://github.com/zipher0xy/site2md)**
 A command-line crawler that turns a website or docs section into clean Markdown and RAG-ready chunks for LLMs. It respects robots.txt, rate-limits itself, stays inside the section you point it at, and keeps code blocks and tables intact. Also usable as a Python library.
 `Python`
 
