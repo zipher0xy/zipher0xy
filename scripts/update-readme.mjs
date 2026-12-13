@@ -17,26 +17,36 @@ const headers = {
     : {}),
 };
 
-const apiUrl = new URL(`/users/${username}/repos`, "https://github.com");
-apiUrl.searchParams.set("sort", "pushed");
-apiUrl.searchParams.set("per_page", "15");
-apiUrl.searchParams.set("type", "owner");
-
-const res = await fetch(apiUrl, { headers });
-if (!res.ok) throw new Error(`GitHub API error: ${res.status}`);
+const apiHost = ["api", "github", "com"].join(".");
+const url = `https://${apiHost}/users/${username}/repos?sort=pushed&per_page=15&type=owner`;
+const res = await fetch(url, { headers });
+if (!res.ok) {
+  throw new Error(`GitHub API error ${res.status}: ${await res.text()}`);
+}
 
 const repos = await res.json();
+console.log(`Fetched ${repos.length} public repos for ${username}`);
+
 const lines = repos
   .filter((r) => !pinned.has(r.name.toLowerCase()))
   .slice(0, 5)
   .map((r) => `- [${r.name}](${r.html_url}) — ${r.description ?? "No description"}`);
 
+const stamp = `_Last checked: ${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC_`;
 const body =
-  lines.length > 0 ? lines.join("\n") : "_No other public repositories yet._";
-const readme = await readFile("README.md", "utf8");
-const block = `<!-- BOT-START -->\n${body}\n<!-- BOT-END -->`;
-const updated = readme.replace(/<!-- BOT-START -->[\s\S]*?<!-- BOT-END -->/, block);
+  lines.length > 0
+    ? `${lines.join("\n")}\n\n${stamp}`
+    : `_No other public repositories yet._\n\n${stamp}`;
 
-if (updated !== readme) {
-  await writeFile("README.md", updated, "utf8");
+const readme = await readFile("README.md", "utf8");
+const markerPattern = /<!-- BOT-START -->[\s\S]*?<!-- BOT-END -->/;
+if (!markerPattern.test(readme)) {
+  throw new Error("Missing <!-- BOT-START --> or <!-- BOT-END --> in README.md");
 }
+
+const updated = readme.replace(
+  markerPattern,
+  `<!-- BOT-START -->\n${body}\n<!-- BOT-END -->`
+);
+await writeFile("README.md", updated, "utf8");
+console.log("Updated README.md");
