@@ -29,9 +29,10 @@ A command-line crawler that turns a website or docs section into clean Markdown 
 ## 🔄 Latest Activity
 
 <!-- BOT-START -->
+- [sproutling](https://github.com/zipher0xy/sproutling) — A tiny pixel pet that lives in your GitHub profile README. Commit to keep it happy, vanish for weeks and it gets sad, then dies with a tombstone. Chase it, scare it and pet it on the interactive page.
 - [Discord-Novabot](https://github.com/zipher0xy/Discord-Novabot) — A multi-tool Discord bot
 
-_Last checked: 2026-12-13 19:50 UTC_
+_Last checked: 2026-12-15 01:15 UTC_
 <!-- BOT-END -->
 
 ## 🛠️ Tools I work with
